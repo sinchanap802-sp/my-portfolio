@@ -1,14 +1,17 @@
-// Small enhancement: update the year and demonstrate accessible form feedback.
-document.querySelectorAll(".year").forEach((element) => {
-  element.textContent = new Date().getFullYear();
-});
+// Select the dark mode button
+const themeButton = document.getElementById("theme-toggle");
 
-const contactForm = document.querySelector("#contact-form");
-if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const status = document.querySelector("#form-status");
-    status.textContent = "Thank you! Your form has been checked. Connect this form to a backend to send messages.";
-    contactForm.reset();
-  });
-}
+// Add click event
+themeButton.addEventListener("click", function () {
+
+    // Toggle dark mode
+    document.body.classList.toggle("dark-mode");
+
+    // Change button icon
+    if (document.body.classList.contains("dark-mode")) {
+        themeButton.textContent = "☀️";
+    } else {
+        themeButton.textContent = "🌙";
+    }
+
+});
